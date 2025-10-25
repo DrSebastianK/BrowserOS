@@ -1,0 +1,221 @@
+{
+  "$schema": "./medical-terms-schema.json",
+  "version": "1.0.0",
+  "language": "hu",
+  "description": "Hungarian medical and dental terminology for EHR automation",
+  "categories": {
+    "dental": {
+      "general": {
+        "fog": "tooth",
+        "fogsor": "dentition",
+        "fogazat": "teeth",
+        "tejfog": "deciduous tooth",
+        "maradó fog": "permanent tooth",
+        "bölcsességfog": "wisdom tooth",
+        "metszőfog": "incisor",
+        "szemfog": "canine",
+        "őrlőfog": "molar",
+        "zápfog": "premolar"
+      },
+      "treatments": {
+        "tömés": "filling",
+        "gyökérkezelés": "root canal",
+        "endo": "endodontics",
+        "korona": "crown",
+        "híd": "bridge",
+        "implantátum": "implant",
+        "fogkő eltávolítás": "scaling",
+        "lenyomatvétel": "impression",
+        "fogfehérítés": "whitening",
+        "húzás": "extraction",
+        "kivonás": "extraction",
+        "plombálás": "filling",
+        "fogszabályozás": "orthodontics",
+        "inlay": "inlay",
+        "onlay": "onlay",
+        "tisztítás": "cleaning"
+      },
+      "conditions": {
+        "szuvasodás": "caries",
+        "fogszuvasodás": "dental caries",
+        "fogágybetegség": "periodontal disease",
+        "gingivitis": "gingivitis",
+        "parodontitis": "periodontitis",
+        "gyulladás": "inflammation",
+        "tályog": "abscess",
+        "fogkő": "calculus",
+        "plakk": "plaque",
+        "lepedék": "plaque",
+        "ínygyulladás": "gingivitis",
+        "érzékenység": "sensitivity"
+      },
+      "surfaces": {
+        "mesiális": "mesial",
+        "distális": "distal",
+        "okkluzális": "occlusal",
+        "bukkális": "buccal",
+        "linguális": "lingual",
+        "palatinális": "palatal",
+        "labiális": "labial",
+        "rágófelszín": "occlusal surface",
+        "zománc": "enamel",
+        "dentin": "dentin",
+        "pulpa": "pulp"
+      },
+      "toothNumbering": {
+        "FDI": {
+          "description": "FDI World Dental Federation notation (ISO 3950)",
+          "adults": {
+            "quadrant1": [11, 12, 13, 14, 15, 16, 17, 18],
+            "quadrant2": [21, 22, 23, 24, 25, 26, 27, 28],
+            "quadrant3": [31, 32, 33, 34, 35, 36, 37, 38],
+            "quadrant4": [41, 42, 43, 44, 45, 46, 47, 48]
+          },
+          "children": {
+            "quadrant5": [51, 52, 53, 54, 55],
+            "quadrant6": [61, 62, 63, 64, 65],
+            "quadrant7": [71, 72, 73, 74, 75],
+            "quadrant8": [81, 82, 83, 84, 85]
+          }
+        },
+        "hungarian": {
+          "felső": "upper",
+          "alsó": "lower",
+          "jobb": "right",
+          "bal": "left",
+          "1-es": "first",
+          "2-es": "second",
+          "3-as": "third",
+          "4-es": "fourth",
+          "5-ös": "fifth",
+          "6-os": "sixth",
+          "7-es": "seventh",
+          "8-as": "eighth"
+        }
+      }
+    },
+    "procedures": {
+      "diagnostic": {
+        "vizsgálat": "examination",
+        "röntgen": "x-ray",
+        "panoráma röntgen": "panoramic x-ray",
+        "OPG": "orthopantomogram",
+        "CT": "CT scan",
+        "CBCT": "cone beam CT",
+        "diagnosztika": "diagnostics",
+        "szűrés": "screening"
+      },
+      "preventive": {
+        "megelőzés": "prevention",
+        "fluoridálás": "fluoride treatment",
+        "lakkozás": "varnish",
+        "szájhigiéniai oktatás": "oral hygiene instruction",
+        "kontroll": "check-up"
+      }
+    },
+    "common": {
+      "patient": {
+        "beteg": "patient",
+        "páciens": "patient",
+        "név": "name",
+        "születési dátum": "birth date",
+        "lakcím": "address",
+        "TAJ szám": "social security number",
+        "telefon": "phone",
+        "email": "email"
+      },
+      "appointments": {
+        "időpont": "appointment",
+        "foglalás": "booking",
+        "találkozó": "meeting",
+        "kezelés": "treatment",
+        "kontroll": "follow-up",
+        "sürgős": "urgent",
+        "lemondva": "cancelled"
+      },
+      "status": {
+        "aktív": "active",
+        "befejezett": "completed",
+        "folyamatban": "in progress",
+        "függőben": "pending",
+        "lemondva": "cancelled",
+        "tervezett": "planned"
+      },
+      "actions": {
+        "mentés": "save",
+        "törlés": "delete",
+        "módosítás": "modify",
+        "keresés": "search",
+        "mégse": "cancel",
+        "vissza": "back",
+        "következő": "next",
+        "előző": "previous",
+        "nyomtatás": "print",
+        "exportálás": "export"
+      }
+    }
+  },
+  "oeno": {
+    "description": "Hungarian OENO (Országos Egészségbiztosítási Normatíva) codes for dental procedures",
+    "codes": {
+      "1101": "Fogorvosi vizsgálat",
+      "1102": "Fogászati szűrővizsgálat",
+      "1201": "Fogkő eltávolítás",
+      "1301": "Helyi érzéstelenítés",
+      "1302": "Vezetéses érzéstelenítés",
+      "2101": "Egyfelületű kompozit tömés",
+      "2102": "Kétfelületű kompozit tömés",
+      "2103": "Háromfelületű kompozit tömés",
+      "2201": "Amalgám tömés",
+      "3101": "Gyökérkezelés egygyökerű fog",
+      "3102": "Gyökérkezelés kétgyökerű fog",
+      "3103": "Gyökérkezelés háromgyökerű fog",
+      "4101": "Fogpótlás - korona",
+      "4102": "Fogpótlás - híd",
+      "4201": "Kivehető fogpótlás",
+      "5101": "Fogeltávolítás (extrakció)",
+      "5102": "Bölcsességfog eltávolítás",
+      "5103": "Műtétes fogeltávolítás",
+      "6101": "Röntgenvizsgálat"
+    }
+  },
+  "queryPatterns": {
+    "treatmentSearch": [
+      "milyen kezelés",
+      "milyen beavatkozás",
+      "mi történt",
+      "mi volt a diagnózis",
+      "milyen eljárás",
+      "milyen tömés",
+      "mikor volt"
+    ],
+    "patientSearch": [
+      "melyik beteg",
+      "ki a beteg",
+      "beteg neve",
+      "beteg adatai"
+    ],
+    "statusCheck": [
+      "milyen állapotban",
+      "befejezett",
+      "folyamatban",
+      "státusz"
+    ],
+    "dateQueries": [
+      "mikor",
+      "milyen dátum",
+      "melyik napon",
+      "hányadikán"
+    ]
+  },
+  "quickResponses": {
+    "treatmentCodes": {
+      "pattern": "^(\\d{4})$",
+      "response": "OENO kód: {code} - {description}"
+    },
+    "toothNumber": {
+      "pattern": "^(\\d{1,2})(-es|-as|-os|-ös)? fog$",
+      "response": "FDI: {fdi}, Pozíció: {position}"
+    }
+  }
+}

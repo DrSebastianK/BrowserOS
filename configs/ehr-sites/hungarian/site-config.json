@@ -1,0 +1,233 @@
+{
+  "$schema": "./schema.json",
+  "version": "1.0.0",
+  "description": "Configuration for Hungarian Electronic Health Record systems",
+  "sites": {
+    "eeszt": {
+      "name": "EESZT - Elektronikus Egészségügyi Szolgáltatási Tér",
+      "domains": ["eeszt.gov.hu", "*.eeszt.gov.hu"],
+      "language": "hu",
+      "encoding": "UTF-8",
+      "loginDetection": {
+        "urlPatterns": ["/login", "/bejelentkezes"],
+        "selectors": ["#username", "#password", "input[name='felhasznalo']"]
+      },
+      "selectors": {
+        "patient": {
+          "name": [
+            "input[name='paciens_nev']",
+            "input[id*='patient']",
+            ".beteg-nev",
+            "[data-field='patient-name']"
+          ],
+          "taj": [
+            "input[name='taj']",
+            "input[placeholder*='TAJ']",
+            "#taj-szam"
+          ],
+          "birthDate": [
+            "input[name='szuletesi_datum']",
+            "input[type='date']",
+            "[data-field='birth-date']"
+          ]
+        },
+        "treatments": {
+          "list": [
+            ".kezeleslista",
+            "#treatments-table tbody tr",
+            "[data-component='treatment-list'] > *"
+          ],
+          "item": {
+            "date": [
+              ".kezeles-datum",
+              "td[data-field='date']",
+              ".datum"
+            ],
+            "code": [
+              ".oeno-kod",
+              "[data-field='code']",
+              ".kezeles-kod"
+            ],
+            "description": [
+              ".kezeles-leiras",
+              "[data-field='description']",
+              ".leiras"
+            ],
+            "doctor": [
+              ".orvos",
+              "[data-field='doctor']",
+              ".kezelo-orvos"
+            ],
+            "status": [
+              ".statusz",
+              "[data-field='status']",
+              ".kezeles-statusz"
+            ]
+          }
+        },
+        "dental": {
+          "chart": [
+            "#fogsor",
+            ".dental-chart",
+            "[data-component='tooth-chart']"
+          ],
+          "tooth": [
+            ".fog[data-tooth-number]",
+            "[data-tooth]",
+            ".tooth"
+          ],
+          "toothNumber": "data-tooth-number",
+          "surfaces": {
+            "mesial": ".m, .mesial, [data-surface='m']",
+            "distal": ".d, .distal, [data-surface='d']",
+            "occlusal": ".o, .occlusal, [data-surface='o']",
+            "buccal": ".b, .buccal, [data-surface='b']",
+            "lingual": ".l, .lingual, [data-surface='l']"
+          }
+        },
+        "forms": {
+          "newTreatment": [
+            "#uj-kezeles-form",
+            "form[name='treatment']",
+            "[data-form='new-treatment']"
+          ],
+          "submit": [
+            "button[type='submit']",
+            ".mentes-gomb",
+            "[data-action='save']"
+          ],
+          "cancel": [
+            "button[type='button'].megse",
+            "[data-action='cancel']",
+            ".cancel-btn"
+          ]
+        },
+        "navigation": {
+          "menu": [
+            "#main-menu",
+            ".nav-menu",
+            "[role='navigation']"
+          ],
+          "treatments": [
+            "a[href*='kezelesek']",
+            ".menu-item.kezelesek",
+            "[data-nav='treatments']"
+          ],
+          "patients": [
+            "a[href*='betegek']",
+            ".menu-item.betegek",
+            "[data-nav='patients']"
+          ],
+          "calendar": [
+            "a[href*='naptar']",
+            ".menu-item.naptar",
+            "[data-nav='calendar']"
+          ]
+        }
+      },
+      "waitStrategies": {
+        "afterLogin": {
+          "type": "element",
+          "selector": "#main-menu, .dashboard",
+          "timeout": 5000
+        },
+        "treatmentLoad": {
+          "type": "element",
+          "selector": ".kezeleslista, #treatments-table",
+          "timeout": 3000
+        },
+        "formSubmit": {
+          "type": "navigation",
+          "timeout": 5000
+        }
+      },
+      "performance": {
+        "cachePatientData": true,
+        "cacheDuration": 300000,
+        "prefetchCommonQueries": true,
+        "lazyLoadTreatments": true
+      }
+    },
+    "medworks": {
+      "name": "MedWorks Dental EHR",
+      "domains": ["*.medworks.hu", "medworks.cloud"],
+      "language": "hu",
+      "encoding": "UTF-8",
+      "selectors": {
+        "patient": {
+          "search": [
+            "#patient-search",
+            "input[placeholder*='Beteg keresése']"
+          ],
+          "searchResults": [
+            "#search-results .patient-item",
+            ".beteg-lista > div"
+          ]
+        },
+        "treatments": {
+          "list": [
+            ".treatment-history",
+            "#kezelesi-elozmenyek"
+          ]
+        },
+        "dental": {
+          "chart": [
+            ".odontogram",
+            "#tooth-chart-svg"
+          ]
+        }
+      },
+      "performance": {
+        "cachePatientData": true,
+        "cacheDuration": 600000,
+        "prefetchCommonQueries": true
+      }
+    },
+    "generic": {
+      "name": "Generic Hungarian Medical Site",
+      "domains": ["*"],
+      "language": "hu",
+      "selectors": {
+        "common": {
+          "buttons": {
+            "save": [
+              "button:contains('Mentés')",
+              "button:contains('Megtartás')",
+              "input[value='Mentés']"
+            ],
+            "cancel": [
+              "button:contains('Mégse')",
+              "button:contains('Vissza')",
+              "input[value='Mégse']"
+            ],
+            "delete": [
+              "button:contains('Törlés')",
+              "input[value='Törlés']"
+            ],
+            "search": [
+              "button:contains('Keresés')",
+              "input[value='Keresés']"
+            ]
+          },
+          "forms": {
+            "date": [
+              "input[type='date']",
+              "input[placeholder*='dátum']",
+              "input[name*='datum']"
+            ],
+            "name": [
+              "input[placeholder*='név']",
+              "input[name*='nev']",
+              "input[name*='name']"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fallbackStrategy": {
+    "order": ["eeszt", "medworks", "generic"],
+    "combineSelectors": true,
+    "timeout": 2000
+  }
+}

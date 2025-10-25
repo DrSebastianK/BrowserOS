@@ -1,0 +1,271 @@
+{
+  "$schema": "./strategies-schema.json",
+  "version": "1.0.0",
+  "description": "Advanced element finding strategies for Hungarian dental EHR systems",
+  "strategies": {
+    "toothChart": {
+      "priority": 1,
+      "description": "Find dental chart/odontogram with high accuracy",
+      "methods": [
+        {
+          "type": "svg",
+          "selectors": [
+            "svg[class*='odontogram']",
+            "svg[class*='dental-chart']",
+            "svg[class*='tooth-chart']",
+            "svg[id*='fogsor']"
+          ],
+          "validation": {
+            "minChildren": 28,
+            "maxChildren": 64,
+            "requireAttribute": "viewBox"
+          }
+        },
+        {
+          "type": "canvas",
+          "selectors": [
+            "canvas[class*='dental']",
+            "canvas[id*='tooth']"
+          ]
+        },
+        {
+          "type": "divGrid",
+          "selectors": [
+            "div[class*='tooth-grid']",
+            "div[class*='fog-racs']"
+          ],
+          "validation": {
+            "childrenWithDataAttribute": "data-tooth-number"
+          }
+        }
+      ]
+    },
+    "treatmentList": {
+      "priority": 2,
+      "description": "Find treatment history list with filtering capabilities",
+      "methods": [
+        {
+          "type": "table",
+          "selectors": [
+            "table[class*='treatment']",
+            "table[class*='kezeles']",
+            "table[id*='kezeles']"
+          ],
+          "validation": {
+            "minRows": 1,
+            "requiredColumns": ["datum", "date", "kod", "code", "leiras", "description"]
+          }
+        },
+        {
+          "type": "list",
+          "selectors": [
+            "ul[class*='treatment-list']",
+            "div[class*='treatment-history']",
+            "div[class*='kezeles-lista']"
+          ],
+          "validation": {
+            "childSelector": "li, .treatment-item, .kezeles-elem"
+          }
+        },
+        {
+          "type": "accordion",
+          "selectors": [
+            "[role='accordion']",
+            ".accordion[class*='treatment']"
+          ]
+        }
+      ],
+      "extraction": {
+        "date": {
+          "patterns": [
+            "\\d{4}[-./]\\d{2}[-./]\\d{2}",
+            "\\d{4}\\.\\s*\\w+\\s*\\d{1,2}\\.",
+            "\\d{1,2}[-./]\\d{1,2}[-./]\\d{4}"
+          ],
+          "selectors": [
+            "[data-field='date']",
+            ".date, .datum",
+            "td:first-child"
+          ]
+        },
+        "code": {
+          "patterns": ["\\d{4}", "[A-Z]\\d{3,4}"],
+          "selectors": [
+            "[data-field='code']",
+            ".code, .kod",
+            "td:nth-child(2)"
+          ]
+        },
+        "description": {
+          "selectors": [
+            "[data-field='description']",
+            ".description, .leiras",
+            "td:nth-child(3)"
+          ]
+        }
+      }
+    },
+    "patientInfo": {
+      "priority": 3,
+      "description": "Extract patient information efficiently",
+      "methods": [
+        {
+          "type": "form",
+          "selectors": [
+            "form[name*='patient']",
+            "form[name*='beteg']"
+          ]
+        },
+        {
+          "type": "definitionList",
+          "selectors": [
+            "dl.patient-info",
+            "dl.beteg-adatok"
+          ]
+        },
+        {
+          "type": "card",
+          "selectors": [
+            ".patient-card",
+            ".beteg-kartya",
+            "[data-component='patient-info']"
+          ]
+        }
+      ],
+      "fields": {
+        "name": {
+          "priority": ["data-field='name'", "label:contains('Név')", "input[name*='nev']"],
+          "validation": {
+            "minLength": 3,
+            "pattern": "^[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+ [A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+$"
+          }
+        },
+        "taj": {
+          "priority": ["data-field='taj'", "label:contains('TAJ')", "input[name*='taj']"],
+          "validation": {
+            "pattern": "^\\d{9}$"
+          }
+        },
+        "birthDate": {
+          "priority": ["data-field='birth-date'", "label:contains('Születési')", "input[type='date']"],
+          "validation": {
+            "pattern": "^\\d{4}[-./]\\d{2}[-./]\\d{2}$"
+          }
+        }
+      }
+    },
+    "navigationMenu": {
+      "priority": 4,
+      "description": "Find and navigate main menu quickly",
+      "methods": [
+        {
+          "type": "semantic",
+          "selectors": [
+            "nav[role='navigation']",
+            "[role='menubar']",
+            "header nav"
+          ]
+        },
+        {
+          "type": "structural",
+          "selectors": [
+            "#main-menu",
+            ".main-nav",
+            ".sidebar-menu"
+          ]
+        }
+      ],
+      "items": {
+        "treatments": {
+          "textMatches": ["kezelés", "kezelések", "treatment", "beavatkozás"],
+          "iconClasses": ["fa-medkit", "fa-procedures", "icon-treatment"]
+        },
+        "patients": {
+          "textMatches": ["beteg", "betegek", "páciens", "patient"],
+          "iconClasses": ["fa-user", "fa-users", "icon-patient"]
+        },
+        "calendar": {
+          "textMatches": ["naptár", "calendar", "időpont", "appointment"],
+          "iconClasses": ["fa-calendar", "icon-calendar"]
+        },
+        "reports": {
+          "textMatches": ["riport", "jelentés", "report", "statisztika"],
+          "iconClasses": ["fa-chart", "fa-report", "icon-report"]
+        }
+      }
+    }
+  },
+  "optimizations": {
+    "caching": {
+      "enabled": true,
+      "strategies": {
+        "selectorResults": {
+          "ttl": 60000,
+          "invalidateOn": ["navigation", "dom-mutation"]
+        },
+        "patientData": {
+          "ttl": 300000,
+          "invalidateOn": ["patient-change"]
+        },
+        "treatmentList": {
+          "ttl": 30000,
+          "invalidateOn": ["treatment-added", "treatment-updated"]
+        }
+      }
+    },
+    "prefetch": {
+      "enabled": true,
+      "triggers": [
+        {
+          "event": "patient-selected",
+          "prefetch": ["treatmentList", "patientInfo", "toothChart"]
+        },
+        {
+          "event": "page-load",
+          "prefetch": ["navigationMenu"]
+        }
+      ]
+    },
+    "parallelization": {
+      "enabled": true,
+      "maxConcurrent": 5,
+      "strategies": [
+        "toothChart",
+        "treatmentList",
+        "patientInfo"
+      ]
+    }
+  },
+  "fallbackChain": {
+    "description": "Order of fallback strategies when primary methods fail",
+    "chain": [
+      {
+        "method": "accessibility-tree",
+        "timeout": 1000
+      },
+      {
+        "method": "aria-labels",
+        "timeout": 500
+      },
+      {
+        "method": "text-content-matching",
+        "timeout": 500
+      },
+      {
+        "method": "visual-heuristics",
+        "timeout": 1000
+      }
+    ]
+  },
+  "performance": {
+    "targetResponseTime": 200,
+    "maxResponseTime": 1000,
+    "enableMetrics": true,
+    "metrics": {
+      "selectorMatchTime": true,
+      "extractionTime": true,
+      "cacheHitRate": true,
+      "fallbackUsage": true
+    }
+  }
+}
